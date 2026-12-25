@@ -31,6 +31,7 @@
 }
 
 :root {
+    --page-gutter: 2rem;
     --bg-main: #0a0808;
     --bg-deep: #070606;
     --bg-panel: #1a1412;
@@ -478,9 +479,15 @@ h3,
 }
 
 .programs,
-.content-section {
-    width: min(1200px, calc(100% - 4rem));
+.content-section,
+.guild-callout,
+.tool-note {
+    width: min(1200px, calc(100% - var(--page-gutter) * 2));
     margin: 0 auto;
+}
+
+.programs,
+.content-section {
     padding: 4.5rem 0;
 }
 
@@ -605,7 +612,6 @@ h3,
     align-items: center;
     justify-items: center;
     gap: 1.5rem;
-    width: min(1200px, calc(100% - 4rem));
     margin: 2rem auto 6rem;
     padding: 3rem;
     border: 1px solid var(--border-color);
@@ -641,7 +647,7 @@ h3,
 .page-hero {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     min-height: 430px;
     padding: 5rem max(2rem, calc((100% - 1200px) / 2));
@@ -671,7 +677,7 @@ h3,
 }
 
 .tutorials-section {
-    width: min(1280px, calc(100% - 4rem));
+    width: min(1280px, calc(100% - var(--page-gutter) * 2));
     margin: 0 auto;
     padding: 4.5rem 0 6rem;
 }
@@ -728,28 +734,39 @@ h3,
     background: #050404;
 }
 
-.video-shell:fullscreen {
+.video-shell:is(:fullscreen, .player-expanded) {
     display: grid;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     place-items: center;
     overflow: hidden;
     border: 0;
     background: #050404;
 }
 
-.video-shell:fullscreen .video-stage {
-    width: min(100vw, 177.777778vh);
-    height: min(100vh, 56.25vw);
+.video-shell.player-expanded {
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+}
+
+html.player-expanded-open {
+    overflow: hidden;
+}
+
+.video-shell:is(:fullscreen, .player-expanded) .video-stage {
+    width: min(100%, 177.777778dvh);
     aspect-ratio: 16 / 9;
 }
 
-.video-shell:fullscreen .video-controls {
+.video-shell:is(:fullscreen, .player-expanded) .video-controls {
     position: absolute;
     z-index: 10;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
     right: 50%;
-    bottom: clamp(0.75rem, 2vh, 1.5rem);
-    width: min(calc(100vw - 2rem), calc(177.777778vh - 2rem));
+    bottom: max(clamp(0.75rem, 2vh, 1.5rem), env(safe-area-inset-bottom));
+    width: min(calc(100% - 2rem), max(20rem, calc(177.777778dvh - 2rem)));
     border: 1px solid var(--border-color);
     visibility: hidden;
     opacity: 0;
@@ -761,22 +778,34 @@ h3,
     transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-.video-shell:fullscreen.fullscreen-controls-visible .video-controls {
+.video-shell:is(:fullscreen, .player-expanded).fullscreen-controls-visible .video-controls {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translate(50%, 0);
 }
 
-.video-shell:fullscreen .now-playing {
+.video-shell:is(:fullscreen, .player-expanded) .now-playing {
     display: none;
 }
 
-.fullscreen-playlist {
+.fullscreen-playlist,
+.player-button.player-playlist {
     display: none;
 }
 
-.video-shell:fullscreen .fullscreen-playlist {
+.video-shell:is(:fullscreen, .player-expanded) .player-playlist {
+    display: grid;
+}
+
+.player-playlist span {
+    width: 16px;
+    height: 12px;
+    border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+.video-shell:is(:fullscreen, .player-expanded) .fullscreen-playlist {
     position: absolute;
     z-index: 11;
     top: 50%;
@@ -784,7 +813,7 @@ h3,
     display: flex;
     flex-direction: column;
     width: min(370px, calc(100vw - 2rem));
-    max-height: min(72vh, 680px);
+    max-height: min(72dvh, 680px);
     margin: 0;
     overflow: hidden;
     visibility: hidden;
@@ -800,23 +829,23 @@ h3,
     transition: opacity 0.38s ease, visibility 0.38s ease, transform 0.38s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-.video-shell:fullscreen.fullscreen-playlist-visible .fullscreen-playlist {
+.video-shell:is(:fullscreen, .player-expanded).fullscreen-playlist-visible .fullscreen-playlist {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translate(0, -50%) scale(1);
 }
 
-.video-shell:fullscreen .fullscreen-playlist .lesson-list {
+.fullscreen-playlist .lesson-list {
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-.video-shell:fullscreen .fullscreen-playlist .lesson-panel-header {
+.fullscreen-playlist .lesson-panel-header {
     background: linear-gradient(90deg, rgba(114, 24, 23, 0.16), transparent);
 }
 
-.video-shell:fullscreen .fullscreen-playlist::before {
+.fullscreen-playlist::before {
     position: absolute;
     z-index: 2;
     top: 0;
@@ -827,16 +856,16 @@ h3,
     background: linear-gradient(90deg, transparent, var(--gold-tan), transparent);
 }
 
-.video-shell:fullscreen.fullscreen-ui-idle,
-.video-shell:fullscreen.fullscreen-ui-idle * {
+.video-shell.fullscreen-ui-idle,
+.video-shell.fullscreen-ui-idle * {
     cursor: none !important;
 }
 
-.video-shell:fullscreen .video-overlay {
+.video-shell:is(:fullscreen, .player-expanded) .video-overlay {
     transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-.video-shell:fullscreen.fullscreen-ui-idle .video-overlay {
+.video-shell.fullscreen-ui-idle .video-overlay {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
@@ -918,12 +947,19 @@ h3,
 
 .video-controls {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     align-items: center;
     gap: 0.9rem;
     padding: 1rem 1.15rem;
     border-top: 1px solid var(--border-color);
     background: rgba(10, 8, 8, 0.94);
+}
+
+.player-volume-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
 }
 
 .player-button {
@@ -952,14 +988,16 @@ h3,
 
 .player-range {
     width: 100%;
+    min-width: 0;
+    margin: 0;
     accent-color: var(--accent-hover);
     cursor: pointer;
 }
 
 .video-time {
-    min-width: 94px;
     color: var(--text-muted);
     text-align: center;
+    white-space: nowrap;
 }
 
 .volume-popover {
@@ -979,7 +1017,7 @@ h3,
 
 .now-playing {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 1.1rem;
     align-items: center;
     min-height: 96px;
@@ -1292,7 +1330,6 @@ h3,
     grid-template-columns: auto 1fr;
     align-items: center;
     gap: 1.5rem;
-    width: min(1200px, calc(100% - 4rem));
     margin: 1rem auto 6rem;
     padding: 2rem;
     border: 1px dashed var(--border-color);

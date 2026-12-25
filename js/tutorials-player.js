@@ -23,6 +23,8 @@
         volumeRange: document.getElementById('volume-range'),
         volumeValue: document.getElementById('volume-value'),
         fullscreen: document.getElementById('player-fullscreen'),
+        playlistToggle: document.getElementById('player-playlist'),
+        fullscreenPlaylist: document.getElementById('fullscreen-playlist'),
         nowPlayingIndex: document.getElementById('now-playing-index'),
         nowPlayingTitle: document.getElementById('now-playing-title'),
         nowPlayingDescription: document.getElementById('now-playing-description'),
@@ -36,8 +38,11 @@
     let lastAudibleVolume = 1;
     let fullscreenIdleTimer;
     let volumeFlyoutEntered = false;
+    let touchVolumePress = false;
+    let playlistPinned = false;
     const volumeStorageKey = 'wsguild-tutorials-player-volume';
     const fullscreenUiDelay = 2000;
+    const compactControls = window.matchMedia('(max-width: 1024px)');
 
     const text = (key) => translations[key] || '';
 
@@ -91,7 +96,7 @@
     const videoUrl = (fileName) => `/videos/${fileName.split('/').map(encodeURIComponent).join('/')}`;
 
     const setControlsEnabled = (enabled) => {
-        [elements.play, elements.progress, elements.volume, elements.volumeRange, elements.fullscreen]
+        [elements.play, elements.progress, elements.volume, elements.volumeRange, elements.playlistToggle]
             .forEach((control) => { control.disabled = !enabled; });
     };
 
@@ -117,11 +122,22 @@
         elements.volumeValue.textContent = `${Math.round((muted ? 0 : video.volume) * 100)}%`;
     };
 
-    const isPlayerFullscreen = () => document.fullscreenElement === elements.shell;
+    const isPlayerFullscreen = () => document.fullscreenElement === elements.shell
+        || elements.shell.classList.contains('player-expanded');
+
+    const updateFullscreenButton = () => {
+        const key = isPlayerFullscreen() ? 'tutorials_exit_fullscreen_label' : 'tutorials_fullscreen_label';
+        elements.fullscreen.setAttribute('aria-label', text(key));
+    };
+
+    const setFullscreenPlaylist = (visible) => {
+        elements.shell.classList.toggle('fullscreen-playlist-visible', visible);
+        elements.playlistToggle.setAttribute('aria-expanded', String(visible));
+    };
 
     const hideFullscreenUi = () => {
         elements.shell.classList.remove('fullscreen-controls-visible');
-        elements.shell.classList.remove('fullscreen-playlist-visible');
+        setFullscreenPlaylist(false);
         elements.shell.classList.add('fullscreen-ui-idle');
         closeVolumeFlyout();
     };
@@ -129,7 +145,8 @@
     const scheduleFullscreenIdle = () => {
         clearTimeout(fullscreenIdleTimer);
 
-        if (isPlayerFullscreen()) {
+        if (isPlayerFullscreen() && !playlistPinned && !touchVolumePress
+            && !elements.volumeFlyout.contains(document.activeElement)) {
             fullscreenIdleTimer = setTimeout(hideFullscreenUi, fullscreenUiDelay);
         }
     };
@@ -151,15 +168,18 @@
 
         elements.shell.classList.remove('fullscreen-ui-idle');
         elements.shell.classList.add('fullscreen-controls-visible');
-        elements.shell.classList.add('fullscreen-playlist-visible');
+        setFullscreenPlaylist(true);
         scheduleFullscreenIdle();
     };
 
     const resetFullscreenUi = () => {
         clearTimeout(fullscreenIdleTimer);
+        playlistPinned = false;
+        touchVolumePress = false;
+        setFullscreenPlaylist(false);
+        closeVolumeFlyout();
         elements.shell.classList.remove(
             'fullscreen-controls-visible',
-            'fullscreen-playlist-visible',
             'fullscreen-ui-idle'
         );
     };
@@ -170,6 +190,7 @@
     };
 
     const closeVolumeFlyout = () => {
+        touchVolumePress = false;
         elements.controls.classList.remove('volume-flyout-open');
     };
 
@@ -179,6 +200,7 @@
         elements.emptyTitle.textContent = text(titleKey);
         elements.emptyText.textContent = text(textKey);
         setControlsEnabled(false);
+        elements.fullscreen.disabled = !isPlayerFullscreen();
     };
 
     const renderLessonList = (container) => {
@@ -209,7 +231,16 @@
             duration.textContent = lesson.duration || text('tutorials_duration_pending');
 
             button.append(number, title, duration);
-            button.addEventListener('click', () => selectLesson(index, true));
+            button.addEventListener('click', () => {
+                selectLesson(index, true);
+
+                if (container === elements.fullscreenList) {
+                    playlistPinned = false;
+                    setFullscreenPlaylist(false);
+                    elements.playlistToggle.focus();
+                    scheduleFullscreenIdle();
+                }
+            });
             container.append(button);
         });
     };
@@ -247,6 +278,7 @@
         elements.empty.hidden = true;
         elements.overlay.hidden = false;
         setControlsEnabled(true);
+        elements.fullscreen.disabled = false;
         updateCurrentLessonText();
         renderLessons();
         updateTime();
@@ -296,8 +328,23 @@
         }
     });
 
-    elements.volume.addEventListener('mouseenter', openVolumeFlyout);
-    elements.volume.addEventListener('focus', openVolumeFlyout);
+    elements.volume.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+            openVolumeFlyout();
+        }
+    });
+    elements.volume.addEventListener('pointerdown', (event) => {
+        touchVolumePress = event.pointerType !== 'mouse';
+    });
+    elements.volume.addEventListener('pointercancel', () => {
+        touchVolumePress = false;
+        scheduleFullscreenIdle();
+    });
+    elements.volume.addEventListener('focus', () => {
+        if (!touchVolumePress) {
+            openVolumeFlyout();
+        }
+    });
     elements.volumeRange.addEventListener('mouseenter', () => {
         volumeFlyoutEntered = true;
     });
@@ -306,9 +353,19 @@
             closeVolumeFlyout();
         }
     });
-    elements.volumeRange.addEventListener('blur', closeVolumeFlyout);
+    elements.volumeRange.addEventListener('blur', () => {
+        closeVolumeFlyout();
+        scheduleFullscreenIdle();
+    });
 
     elements.volume.addEventListener('click', () => {
+        if (touchVolumePress && compactControls.matches
+            && !elements.controls.classList.contains('volume-flyout-open')) {
+            openVolumeFlyout();
+            scheduleFullscreenIdle();
+            return;
+        }
+
         if (video.muted || video.volume === 0) {
             video.muted = false;
 
@@ -322,6 +379,11 @@
 
         updateVolumeState();
         saveVolume();
+
+        if (touchVolumePress && compactControls.matches) {
+            closeVolumeFlyout();
+            scheduleFullscreenIdle();
+        }
     });
 
     elements.volumeRange.addEventListener('input', () => {
@@ -336,16 +398,61 @@
         saveVolume();
     });
 
-    elements.fullscreen.addEventListener('click', () => {
-        if (document.fullscreenElement) {
-            document.exitFullscreen?.();
+    const onFullscreenChange = () => {
+        if (isPlayerFullscreen()) {
+            showFullscreenControls();
         } else {
-            elements.shell.requestFullscreen?.();
+            resetFullscreenUi();
         }
+
+        elements.fullscreen.disabled = !isPlayerFullscreen() && elements.play.disabled;
+        updateFullscreenButton();
+    };
+
+    const setExpandedPlayer = (expanded) => {
+        elements.shell.classList.toggle('player-expanded', expanded);
+        document.documentElement.classList.toggle('player-expanded-open', expanded);
+        onFullscreenChange();
+    };
+
+    elements.fullscreen.addEventListener('click', async () => {
+        if (elements.shell.classList.contains('player-expanded')) {
+            setExpandedPlayer(false);
+            return;
+        }
+
+        if (document.fullscreenElement === elements.shell) {
+            await document.exitFullscreen();
+            return;
+        }
+
+        if (elements.shell.requestFullscreen) {
+            try {
+                await elements.shell.requestFullscreen();
+                return;
+            } catch {
+                // Some mobile browsers cannot put an HTML container into fullscreen.
+            }
+        }
+
+        setExpandedPlayer(true);
     });
 
-    elements.shell.addEventListener('mousemove', (event) => {
-        if (!isPlayerFullscreen()) {
+    elements.playlistToggle.addEventListener('click', () => {
+        playlistPinned = !playlistPinned;
+        setFullscreenPlaylist(playlistPinned);
+        showFullscreenControls();
+    });
+
+    elements.shell.addEventListener('click', (event) => {
+        if (elements.shell.classList.contains('fullscreen-ui-idle')) {
+            showFullscreenControls();
+            event.stopPropagation();
+        }
+    }, { capture: true });
+
+    elements.shell.addEventListener('pointermove', (event) => {
+        if (!isPlayerFullscreen() || event.pointerType !== 'mouse') {
             return;
         }
 
@@ -354,22 +461,43 @@
 
         showFullscreenControls();
 
-        if (distanceFromRight <= Math.max(120, bounds.width * 0.1)) {
+        if (!elements.controls.contains(event.target)
+            && distanceFromRight <= Math.max(120, bounds.width * 0.1)) {
             showFullscreenPlaylist();
         }
     });
 
-    document.addEventListener('fullscreenchange', () => {
-        if (isPlayerFullscreen()) {
-            showFullscreenControls();
-        } else {
-            resetFullscreenUi();
+    document.addEventListener('pointerdown', (event) => {
+        if (!elements.volumeFlyout.contains(event.target) && !elements.volume.contains(event.target)) {
+            closeVolumeFlyout();
         }
+
+        if (playlistPinned && !elements.fullscreenPlaylist.contains(event.target)
+            && !elements.controls.contains(event.target)) {
+            playlistPinned = false;
+            setFullscreenPlaylist(false);
+        }
+
+        scheduleFullscreenIdle();
     });
+
+    document.addEventListener('fullscreenchange', onFullscreenChange);
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             closeVolumeFlyout();
+
+            if (elements.shell.classList.contains('player-expanded')) {
+                if (playlistPinned) {
+                    playlistPinned = false;
+                    setFullscreenPlaylist(false);
+                    elements.playlistToggle.focus();
+                    scheduleFullscreenIdle();
+                } else {
+                    setExpandedPlayer(false);
+                    elements.fullscreen.focus();
+                }
+            }
         }
     });
 
@@ -379,6 +507,7 @@
         updateCurrentLessonText();
         updatePlaybackState();
         updateVolumeState();
+        updateFullscreenButton();
 
         if (!elements.empty.hidden && activeLessonIndex < 0) {
             setEmptyState('tutorials_empty_title', 'tutorials_empty_text');

@@ -132,7 +132,9 @@
       "tutorials_mute_label": "Mute sound",
       "tutorials_unmute_label": "Turn sound on",
       "tutorials_volume_label": "Volume",
-      "tutorials_fullscreen_label": "Open fullscreen"
+      "tutorials_fullscreen_label": "Open fullscreen",
+      "tutorials_exit_fullscreen_label": "Exit fullscreen",
+      "tutorials_playlist_label": "Video list"
     },
     "current_video": {
       "tutorials_no_lesson_index": "—",

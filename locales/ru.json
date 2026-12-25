@@ -132,7 +132,9 @@
       "tutorials_mute_label": "Выключить звук",
       "tutorials_unmute_label": "Включить звук",
       "tutorials_volume_label": "Громкость",
-      "tutorials_fullscreen_label": "Открыть на весь экран"
+      "tutorials_fullscreen_label": "Открыть на весь экран",
+      "tutorials_exit_fullscreen_label": "Выйти из полноэкранного режима",
+      "tutorials_playlist_label": "Список видео"
     },
     "current_video": {
       "tutorials_no_lesson_index": "—",

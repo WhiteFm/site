@@ -7,7 +7,7 @@
     <title></title>
     <link rel="icon" type="image/svg+xml" href="/icons/Elipse/Main_Logo.svg">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/mobile.css" media="screen and (max-width: 800px)">
+    <link rel="stylesheet" href="/css/mobile.css" media="screen and (max-width: 1024px)">
 </head>
 <body data-page-title="meta_tutorials_title">
     <header class="navbar">
@@ -77,11 +77,14 @@
                         <button class="player-button" id="player-play" type="button" disabled aria-label="" data-i18n-attr-aria-label="tutorials_play_label"><span id="player-play-icon" aria-hidden="true">▶</span></button>
                         <input class="player-range" id="player-progress" type="range" min="0" max="1000" value="0" disabled aria-label="" data-i18n-attr-aria-label="tutorials_progress_label">
                         <span class="video-time" id="video-time">00:00 / 00:00</span>
-                        <button class="player-button" id="player-volume" type="button" disabled aria-label="" data-i18n-attr-aria-label="tutorials_mute_label"><span id="player-volume-icon" aria-hidden="true">◆</span></button>
-                        <div class="volume-popover" id="volume-popover">
-                            <input class="player-range volume-range" id="volume-range" type="range" min="0" max="1" step="0.05" value="1" disabled aria-label="" data-i18n-attr-aria-label="tutorials_volume_label">
-                            <output class="volume-value" id="volume-value" for="volume-range">100%</output>
+                        <div class="player-volume-control">
+                            <button class="player-button" id="player-volume" type="button" disabled aria-label="" data-i18n-attr-aria-label="tutorials_mute_label"><span id="player-volume-icon" aria-hidden="true">◆</span></button>
+                            <div class="volume-popover" id="volume-popover">
+                                <input class="player-range volume-range" id="volume-range" type="range" min="0" max="1" step="0.05" value="1" disabled aria-label="" data-i18n-attr-aria-label="tutorials_volume_label">
+                                <output class="volume-value" id="volume-value" for="volume-range">100%</output>
+                            </div>
                         </div>
+                        <button class="player-button player-playlist" id="player-playlist" type="button" disabled aria-controls="fullscreen-playlist" aria-expanded="false" aria-label="" data-i18n-attr-aria-label="tutorials_playlist_label"><span aria-hidden="true"></span></button>
                         <button class="player-button" id="player-fullscreen" type="button" disabled aria-label="" data-i18n-attr-aria-label="tutorials_fullscreen_label"><span aria-hidden="true">⛶</span></button>
                     </div>
 
@@ -94,7 +97,7 @@
                         </div>
                     </div>
 
-                    <aside class="lesson-panel fullscreen-playlist">
+                    <aside class="lesson-panel fullscreen-playlist" id="fullscreen-playlist">
                         <div class="lesson-panel-header">
                             <p class="eyebrow" data-i18n="tutorials_playlist_eyebrow"></p>
                             <h2 data-i18n="tutorials_playlist_title"></h2>

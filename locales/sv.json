@@ -132,7 +132,9 @@
       "tutorials_mute_label": "Stäng av ljudet",
       "tutorials_unmute_label": "Slå på ljudet",
       "tutorials_volume_label": "Volym",
-      "tutorials_fullscreen_label": "Öppna i helskärm"
+      "tutorials_fullscreen_label": "Öppna i helskärm",
+      "tutorials_exit_fullscreen_label": "Stäng helskärm",
+      "tutorials_playlist_label": "Videolista"
     },
     "current_video": {
       "tutorials_no_lesson_index": "—",
