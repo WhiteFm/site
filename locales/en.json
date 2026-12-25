@@ -53,29 +53,29 @@
       "program_2_desc": "Bring your adventure to life with friends.",
       "program_3_title": "Guild Character Creation List",
       "program_3_desc": "Create and manage your character. Compatible with Guild Tabletop.",
-      "btn_view_products": "LEARN MORE",
-      "btn_view_tools": "LEARN MORE",
-      "btn_visit_ccl": "OPEN CCL"
+      "btn_view_products": "Learn more",
+      "btn_view_tools": "Learn more",
+      "btn_visit_ccl": "Open CCL"
     },
     "callout": {
       "callout_eyebrow": "Created by the Guild",
       "callout_title": "Create and play your own adventure without unnecessary complexity.",
       "callout_text": "Tutorial videos are available for every tool and workshop.",
-      "callout_tutorials_btn": "TUTORIALS"
+      "callout_tutorials_btn": "Tutorials"
     }
   },
   "workshops": {
     "overview": {
       "products_eyebrow": "WSGuild presents",
-      "products_title": "WORKSHOPS",
+      "products_title": "Workshops",
       "products_intro": "Standalone programs created as complete projects to simplify the realization of your boldest ideas.",
-      "product_status": "FREE",
+      "product_status": "Free",
       "product_ccl_title": "Guild Character Creation List",
       "product_ccl_desc": "A dedicated workspace for creating characters. CCL makes the process clear, structured, and convenient to use during play.",
       "product_ccl_feature_1": "A clear step-by-step creation process",
       "product_ccl_feature_2": "Important character information in one place",
       "product_ccl_feature_3": "A focused interface for long creative sessions",
-      "btn_launch_ccl": "OPEN CCL"
+      "btn_launch_ccl": "Open CCL"
     },
     "principles": {
       "principles_eyebrow": "Workshop principles",
@@ -114,7 +114,7 @@
   "tutorials": {
     "overview": {
       "tutorials_eyebrow": "WSGuild Academy",
-      "tutorials_title": "TUTORIALS",
+      "tutorials_title": "Tutorials",
       "tutorials_intro": "A collection of clear video guides for Guild workshops and tools.",
       "tutorials_library_eyebrow": "Guild video archive",
       "tutorials_library_title": "Choose a video",

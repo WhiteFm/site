@@ -44,6 +44,13 @@
     --border-color: #3b2a22;
     --panel-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
     --font-site: 'WSGuild Fairy', Georgia, serif;
+    --type-page-title: clamp(2.6rem, 1.3rem + 5.6vw, 5.8rem);
+    --type-section-title: clamp(2rem, 1.55rem + 1.8vw, 3.5rem);
+    --type-subtitle: clamp(1.45rem, 1.32rem + 0.36vw, 1.75rem);
+    --type-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.3rem);
+    --type-body: 1.125rem;
+    --type-control: 1rem;
+    --type-caption: 0.875rem;
 }
 
 * {
@@ -62,7 +69,7 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     font-family: var(--font-site);
-    font-size: 18px;
+    font-size: var(--type-body);
     line-height: 1.6;
     color: var(--text-main);
     background:
@@ -93,11 +100,78 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-site);
     font-weight: 400;
-    line-height: 1.12;
+    line-height: 1.16;
     color: var(--gold-tan);
-    letter-spacing: 0.035em;
+    letter-spacing: 0.025em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--type-page-title);
+}
+
+h2 {
+    font-size: var(--type-section-title);
+}
+
+h3,
+.video-empty h2,
+.now-playing h2,
+.lesson-panel-header h2,
+.tool-note h2 {
+    font-size: var(--type-subtitle);
+}
+
+.hero-content > p:not(.eyebrow),
+.page-hero-content > p:not(.eyebrow) {
+    font-size: var(--type-lead);
+}
+
+.navbar nav a,
+.lang-switcher button,
+.btn-primary,
+.btn-secondary,
+.btn-text,
+.lesson-title {
+    font-family: inherit;
+    font-size: var(--type-control);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.025em;
+}
+
+.eyebrow,
+.status-badge,
+.tool-meta {
+    font-size: var(--type-caption);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.video-time,
+.volume-value,
+.now-playing-index,
+.lesson-number,
+.lesson-duration,
+.mini-card > span {
+    font-family: var(--font-site);
+    font-size: var(--type-caption);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.logo-wordmark {
+    font-size: var(--type-subtitle);
+    line-height: 1.16;
+    letter-spacing: 0.05em;
+}
+
+.guild-footer {
+    font-size: var(--type-control);
 }
 
 .navbar {
@@ -105,7 +179,7 @@ h6 {
     top: 0;
     z-index: 100;
     display: grid;
-    grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
     align-items: center;
     gap: 2rem;
     min-height: 82px;
@@ -191,26 +265,19 @@ h6 {
     }
 }
 
-.logo-wordmark {
-    font-family: var(--font-site);
-    font-size: 1.45rem;
-    letter-spacing: 0.08em;
-}
-
 .navbar nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: clamp(1rem, 2vw, 2rem);
+    gap: 0.75rem clamp(1rem, 2vw, 2rem);
 }
 
 .navbar nav a {
     position: relative;
     color: var(--text-main);
-    font-family: var(--font-site);
-    font-size: 1.15rem;
-    letter-spacing: 0.045em;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.25s ease;
 }
 
@@ -249,7 +316,6 @@ h6 {
     border-radius: 3px;
     color: var(--text-muted);
     background: transparent;
-    font: 1rem var(--font-site);
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -268,10 +334,6 @@ h6 {
 .eyebrow {
     margin-bottom: 0.8rem;
     color: var(--gold-tan);
-    font-family: var(--font-site);
-    font-size: 0.88rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
 }
 
 .hero {
@@ -333,14 +395,12 @@ h6 {
     max-width: 760px;
     margin: 0 auto 1.25rem;
     color: var(--text-main);
-    font-size: clamp(3.4rem, 7vw, 6.6rem);
 }
 
 .hero-content > p:not(.eyebrow) {
     max-width: 660px;
     margin: 0 auto 2.2rem;
     color: var(--text-muted);
-    font-size: 1.3rem;
 }
 
 .hero-actions {
@@ -358,9 +418,7 @@ h6 {
     justify-content: center;
     min-height: 48px;
     border-radius: 4px;
-    font-family: var(--font-site);
-    font-size: 1.12rem;
-    letter-spacing: 0.04em;
+    text-align: center;
     text-decoration: none;
     transition: 0.25s ease;
 }
@@ -409,7 +467,6 @@ h6 {
     padding: 2.2rem 2rem;
     text-align: center;
     color: var(--text-muted);
-    font-size: 1.08rem;
 }
 
 .intro-strip::before,
@@ -445,7 +502,6 @@ h6 {
 
 .section-title {
     margin-bottom: 0.8rem;
-    font-size: clamp(2.4rem, 4vw, 3.5rem);
 }
 
 .grid {
@@ -526,7 +582,6 @@ h6 {
     min-height: 3.3rem;
     margin-bottom: 1.1rem;
     color: var(--text-main);
-    font-size: 1.75rem;
 }
 
 .card p {
@@ -563,8 +618,6 @@ h6 {
     max-width: 980px;
     margin-inline: auto;
     color: var(--text-main);
-    font-size: 2.3rem;
-    text-wrap: balance;
 }
 
 .callout-action > p {
@@ -800,6 +853,8 @@ h6 {
 .video-empty {
     z-index: 2;
     padding: 2rem;
+    place-items: safe center;
+    overflow: auto;
     text-align: center;
     background:
         linear-gradient(rgba(7, 6, 6, 0.82), rgba(7, 6, 6, 0.92)),
@@ -827,7 +882,6 @@ h6 {
 .video-empty h2 {
     margin-bottom: 0.55rem;
     color: var(--text-main);
-    font-size: 2rem;
 }
 
 .video-empty p {
@@ -905,8 +959,6 @@ h6 {
 .video-time {
     min-width: 94px;
     color: var(--text-muted);
-    font-family: var(--font-site);
-    font-variant-numeric: tabular-nums;
     text-align: center;
 }
 
@@ -923,9 +975,6 @@ h6 {
 .volume-value {
     display: none;
     color: var(--gold-light);
-    font-family: var(--font-site);
-    font-size: 0.82rem;
-    font-variant-numeric: tabular-nums;
 }
 
 .now-playing {
@@ -940,8 +989,6 @@ h6 {
 
 .now-playing-index {
     color: var(--accent-hover);
-    font-family: var(--font-site);
-    font-size: 1.05rem;
 }
 
 .now-playing .eyebrow {
@@ -951,13 +998,11 @@ h6 {
 .now-playing h2 {
     margin: 0;
     color: var(--text-main);
-    font-size: 1.45rem;
 }
 
 .now-playing-description {
     margin: 0.35rem 0 0;
     color: var(--text-muted);
-    line-height: 1.55;
 }
 
 .lesson-panel {
@@ -974,7 +1019,6 @@ h6 {
 .lesson-panel-header h2 {
     margin-bottom: 0.45rem;
     color: var(--text-main);
-    font-size: 2rem;
 }
 
 .lesson-panel-header p {
@@ -994,7 +1038,7 @@ h6 {
 
 .lesson-item {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.9rem;
     align-items: center;
     width: 100%;
@@ -1003,7 +1047,7 @@ h6 {
     border-bottom: 1px solid var(--border-color);
     color: var(--text-main);
     background: transparent;
-    font-family: var(--font-site);
+    font: inherit;
     text-align: left;
     cursor: pointer;
     transition: background 0.2s ease;
@@ -1020,16 +1064,14 @@ h6 {
 
 .lesson-number {
     color: var(--gold-tan);
-    font-family: var(--font-site);
 }
 
 .lesson-title {
-    font-size: 1.05rem;
+    overflow-wrap: anywhere;
 }
 
 .lesson-duration {
     color: var(--text-muted);
-    font-size: 0.9rem;
 }
 
 .page-hero-content {
@@ -1041,13 +1083,11 @@ h6 {
 .page-hero h1 {
     margin-bottom: 1rem;
     color: var(--text-main);
-    font-size: clamp(3.2rem, 7vw, 5.8rem);
 }
 
 .page-hero-content > p:not(.eyebrow) {
     max-width: 640px;
     color: var(--text-muted);
-    font-size: 1.3rem;
 }
 
 .hero-mark {
@@ -1095,16 +1135,11 @@ h6 {
     border: 1px solid var(--accent-red);
     border-radius: 3px;
     color: var(--gold-light);
-    font-family: var(--font-site);
-    font-size: 0.86rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
 }
 
 .feature-copy h2 {
     margin-bottom: 1rem;
     color: var(--text-main);
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
 }
 
 .feature-copy > p {
@@ -1178,13 +1213,11 @@ h6 {
     display: block;
     margin-bottom: 1.7rem;
     color: var(--accent-hover);
-    font-family: var(--font-site);
 }
 
 .mini-card h3 {
     margin-bottom: 0.6rem;
     color: var(--text-main);
-    font-size: 1.65rem;
 }
 
 .mini-card p {
@@ -1235,10 +1268,6 @@ h6 {
 
 .tool-meta span {
     color: var(--text-muted);
-    font-family: var(--font-site);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
 }
 
 .tool-meta span + span::before {
@@ -1251,7 +1280,6 @@ h6 {
 .tool-row h3 {
     margin-bottom: 0.45rem;
     color: var(--text-main);
-    font-size: 1.8rem;
 }
 
 .tool-row p {
@@ -1285,7 +1313,6 @@ h6 {
 .tool-note h2 {
     margin-bottom: 0.3rem;
     color: var(--text-main);
-    font-size: 1.6rem;
 }
 
 .tool-note p {
@@ -1297,9 +1324,6 @@ h6 {
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
     background: var(--bg-panel);
-    font-family: var(--font-site);
-    font-size: 1rem;
-    letter-spacing: 0.035em;
     text-align: center;
 }
 

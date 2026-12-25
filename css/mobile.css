@@ -5,10 +5,6 @@
     padding: 0.8rem 1rem 1rem;
 }
 
-.logo-wordmark {
-    font-size: 1.25rem;
-}
-
 .site-logo-composite {
     width: 48px;
     height: 48px;
@@ -17,12 +13,7 @@
 .navbar nav {
     grid-column: 1 / -1;
     grid-row: 2;
-    flex-wrap: wrap;
     gap: 0.75rem 1.15rem;
-}
-
-.navbar nav a {
-    font-size: 1rem;
 }
 
 .lang-switcher {
@@ -40,15 +31,6 @@
     width: 100%;
     height: 100%;
     padding: 0.75rem;
-}
-
-.hero h1 {
-    font-size: clamp(2.8rem, 14vw, 4.4rem);
-}
-
-.hero-content > p:not(.eyebrow),
-.page-hero-content > p:not(.eyebrow) {
-    font-size: 1.08rem;
 }
 
 .hero-actions {
@@ -80,10 +62,6 @@
     margin-bottom: 2rem;
 }
 
-.section-title {
-    font-size: 2.35rem;
-}
-
 .grid,
 .principles-grid {
     grid-template-columns: 1fr;
@@ -111,18 +89,10 @@
     max-width: 320px;
 }
 
-.guild-callout h2 {
-    font-size: 1.9rem;
-}
-
 .page-hero {
     grid-template-columns: 1fr;
     min-height: 420px;
     padding: 4rem 1.25rem;
-}
-
-.page-hero h1 {
-    font-size: clamp(3rem, 14vw, 4.6rem);
 }
 
 .hero-mark {
@@ -146,10 +116,6 @@
     max-width: 210px;
 }
 
-.feature-copy h2 {
-    font-size: 2.6rem;
-}
-
 .mini-card {
     min-height: auto;
 }
@@ -169,10 +135,6 @@
     width: 52px;
     height: 52px;
     font-size: 1.4rem;
-}
-
-.tool-row h3 {
-    font-size: 1.5rem;
 }
 
 .tool-meta {
@@ -270,7 +232,6 @@
 
 .video-time {
     min-width: 76px;
-    font-size: 0.88rem;
 }
 
 .now-playing {
@@ -285,14 +246,6 @@
 .video-overlay-play {
     width: 64px;
     height: 64px;
-}
-
-.video-empty h2 {
-    font-size: 1.45rem;
-}
-
-.video-empty p {
-    font-size: 0.95rem;
 }
 
 .guild-footer {
@@ -310,5 +263,13 @@
 
     .card {
         min-height: 420px;
+    }
+
+    .video-empty {
+        padding: 0.75rem;
+    }
+
+    .video-empty-mark {
+        display: none;
     }
 }

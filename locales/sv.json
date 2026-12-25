@@ -53,29 +53,29 @@
       "program_2_desc": "Ge liv åt ditt äventyr tillsammans med vänner.",
       "program_3_title": "Guild Character Creation List",
       "program_3_desc": "Skapa och hantera din rollfigur. Kompatibel med Guild Tabletop.",
-      "btn_view_products": "LÄS MER",
-      "btn_view_tools": "LÄS MER",
-      "btn_visit_ccl": "ÖPPNA CCL"
+      "btn_view_products": "Läs mer",
+      "btn_view_tools": "Läs mer",
+      "btn_visit_ccl": "Öppna CCL"
     },
     "callout": {
       "callout_eyebrow": "Skapat av Gillet",
       "callout_title": "Skapa och spela ditt eget äventyr utan onödiga komplikationer.",
       "callout_text": "Det finns instruktionsvideor för varje verktyg och verkstad.",
-      "callout_tutorials_btn": "GUIDER"
+      "callout_tutorials_btn": "Guider"
     }
   },
   "workshops": {
     "overview": {
       "products_eyebrow": "WSGuild presenterar",
-      "products_title": "VERKSTÄDER",
+      "products_title": "Verkstäder",
       "products_intro": "Fristående program skapade som kompletta projekt för att förenkla förverkligandet av dina djärvaste idéer.",
-      "product_status": "GRATIS",
+      "product_status": "Gratis",
       "product_ccl_title": "Guild Character Creation List",
       "product_ccl_desc": "En separat arbetsyta för att skapa rollfigurer. CCL gör processen tydlig, strukturerad och praktisk att använda under spelet.",
       "product_ccl_feature_1": "En tydlig stegvis skapandeprocess",
       "product_ccl_feature_2": "Viktig information om rollfiguren på ett ställe",
       "product_ccl_feature_3": "Ett fokuserat gränssnitt för långa kreativa sessioner",
-      "btn_launch_ccl": "ÖPPNA CCL"
+      "btn_launch_ccl": "Öppna CCL"
     },
     "principles": {
       "principles_eyebrow": "Verkstadens principer",
@@ -114,7 +114,7 @@
   "tutorials": {
     "overview": {
       "tutorials_eyebrow": "WSGuild-akademin",
-      "tutorials_title": "GUIDER",
+      "tutorials_title": "Guider",
       "tutorials_intro": "En samling tydliga videoguider för Gillets verkstäder och verktyg.",
       "tutorials_library_eyebrow": "Gillets videoarkiv",
       "tutorials_library_title": "Välj en video",
